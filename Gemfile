@@ -19,7 +19,7 @@ group :development, :test do
   gem "ammeter", "~> 1.1"
   gem "gc_ruboconfig", "~> 6.0.0"
   gem "mysql2", ">= 0.4", "< 0.6"
-  gem "pg", ">= 0.18", "<= 1.7"
+  gem "pg", ">= 0.18", "<= 1.8"
   gem "pry"
   gem "rake", "~> 13.4.1"
   gem "rspec", "~> 3.1"
