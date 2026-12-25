@@ -208,7 +208,7 @@ module Statesman
           if callback.to.include?(to) && (from.nil? || callback.from == from)
             next if callback.to == [to]
 
-            callback = Statesman::Callback.new({
+            callback = callback.class.new({
               from: callback.from,
               to: callback.to - [to],
               callback: callback.callback,

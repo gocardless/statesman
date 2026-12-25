@@ -163,6 +163,21 @@ describe Statesman::Machine do
           to(a_hash_including(guards: []))
       end
     end
+
+    context "with a guard to the removed state and another state" do
+      before do
+        machine.class_eval do
+          state :w, initial: true
+          transition from: :w, to: %i[x y]
+          guard_transition(to: %i[x y]) { false }
+        end
+      end
+
+      it "keeps the guard for the other state" do
+        remove_state
+        expect(machine.new(Object.new)).to_not be_can_transition_to(:y)
+      end
+    end
   end
 
   describe ".retry_conflicts" do
